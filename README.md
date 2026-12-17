@@ -105,7 +105,7 @@ One question at a time, with a progress bar, so it never feels like a tax return
 
 An accessibility badge is easy to add. Earning it takes testing, so there isn't one yet.
 
-## 🛠️ Built with
+## 🔧 Built with
 
 | Tool | Job |
 |---|---|
@@ -142,7 +142,7 @@ better-sense-wa/
 └── docs/                 # Screenshots and GIFs for this README
 ```
 
-## 🗺️ Ideas for later
+## 🔭 Ideas for later
 
 - [ ] Test with screen readers and braille displays
 - [ ] Add a "skip to content" link
