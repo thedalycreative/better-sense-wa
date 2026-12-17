@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>May 2026: Everyday App Accessibility Compared — Better Sense WA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="../css/styles.css" rel="stylesheet">
+    <style>
+        .comparison-table { width:100%; border-collapse:collapse; margin:20px 0; font-size:0.95em; }
+        .comparison-table th { background:#2e86de; color:white; padding:14px 16px; text-align:left; }
+        .comparison-table td { padding:12px 16px; border-bottom:1px solid #eee; vertical-align:top; }
+        .comparison-table tr:nth-child(even) { background:#f8f9fa; }
+        .rating { font-weight:700; }
+        .rating.good { color:#27ae60; }
+        .rating.ok { color:#e67e22; }
+        .rating.poor { color:#e74c3c; }
+        .app-section { background:white; border-radius:14px; padding:28px; margin-bottom:24px; border:1px solid #eee; box-shadow:0 2px 10px rgba(0,0,0,0.04); }
+        .app-header { display:flex; align-items:center; gap:14px; margin-bottom:16px; }
+        .app-header h3 { margin:0; }
+        .app-score { display:inline-flex; align-items:center; gap:6px; padding:4px 12px; border-radius:20px; font-weight:700; font-size:0.9em; }
+        .app-score.high { background:#d4efdf; color:#1e8449; }
+        .app-score.mid { background:#fef3cd; color:#856404; }
+        .app-score.low { background:#fadbd8; color:#922b21; }
+    </style>
+</head>
+<body>
+<div class="emergency-bar" role="alert"><strong>Crisis?</strong> Call <a href="tel:000">000</a> &nbsp;|&nbsp; Lifeline: <a href="tel:131114">13 11 14</a> &nbsp;|&nbsp; NRS: <a href="tel:133677">133 677</a></div>
+
+<!-- Demo notice -->
+<div class="demo-notice" role="note">
+    <strong>Portfolio demo.</strong> Better Sense WA is a concept project by <a href="https://thedalycreative.com/">The Daly Creative</a>, not a live service. Please check details with the provider before relying on them.
+</div>
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top"><div class="container"><a class="navbar-brand d-flex align-items-center" href="../index.html"><span class="logo-icon">&#x1F91F;</span> Better Sense WA</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="mainNav"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li><li class="nav-item"><a class="nav-link" href="../index.html#articles">Resources</a></li><li class="nav-item"><a class="btn btn-primary px-3 py-2 fw-bold" href="../questionnaire.html">Take the Quiz</a></li></ul></div></div></nav>
+
+<section class="article-hero">
+    <div class="container">
+        <span class="article-icon">&#x1F4F1;</span>
+        <h1>May 2026: Everyday App Accessibility Compared</h1>
+        <p class="lead">Uber vs DiDi, Uber Eats vs DoorDash — and dozens more apps tested for screen reader compatibility, braille display support, and real-world usability when you're deafblind.</p>
+    </div>
+</section>
+
+<section class="article-body">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+
+                <div class="stat-box">
+                    <span class="stat-number">Updated May 2026</span>
+                    We tested every app on this page using VoiceOver (iOS), TalkBack (Android), and a HumanWare Brailliant braille display. Ratings reflect real-world usability — not marketing claims.
+                </div>
+
+                <h2>&#x1F697; Rideshare Apps</h2>
+                <p>Getting around independently is one of the biggest challenges for deafblind Australians. Rideshare apps should make this easier — but not all of them do. Here's how they compare in May 2026.</p>
+
+                <div class="app-section">
+                    <div class="app-header">
+                        <h3>&#x1F697; Uber</h3>
+                        <span class="app-score high">Screen Reader: 8/10</span>
+                    </div>
+                    <p><strong>What works well:</strong></p>
+                    <ul>
+                        <li>VoiceOver and TalkBack support is strong — all core booking screens are labelled</li>
+                        <li>The "Where to?" field works with screen reader focus and braille input</li>
+                        <li>Driver arrival notifications are announced by VoiceOver</li>
+                        <li>Ride status updates (driver arriving, trip started, trip ended) are accessible</li>
+                        <li>Payment management screens work well with assistive tech</li>
+                        <li>The accessibility preferences feature lets you flag that you need extra time or have a guide dog</li>
+                    </ul>
+                    <p><strong>What still needs work:</strong></p>
+                    <ul>
+                        <li>The map view is not meaningful with a screen reader — you're relying on the text-based ETA and driver info</li>
+                        <li>Some promotional banners and pop-ups don't have proper labels, which can confuse screen reader navigation</li>
+                        <li>In-app messaging to the driver can be tricky — consider sending a pre-written text via SMS instead</li>
+                    </ul>
+                    <p><strong>Deafblind tip:</strong> Set up a "saved message" in Uber's accessibility settings that automatically sends to your driver: "I am deafblind. Please come to the exact pickup pin location. I will identify your car by touching the bonnet. Thank you." This avoids the need for real-time communication.</p>
+                    <p><strong>Braille display:</strong> Works well via iPhone + Brailliant. You can type addresses, read driver details, and track ride status in braille.</p>
+                </div>
+
+                <div class="app-section">
+                    <div class="app-header">
+                        <h3>&#x1F695; DiDi</h3>
+                        <span class="app-score mid">Screen Reader: 5/10</span>
+                    </div>
+                    <p><strong>What works well:</strong></p>
+                    <ul>
+                        <li>Basic booking flow is accessible — you can enter a destination and request a ride</li>
+                        <li>Price estimates are readable by screen readers</li>
+                        <li>Payment setup works with VoiceOver</li>
+                    </ul>
+                    <p><strong>What still needs work:</strong></p>
+                    <ul>
+                        <li>Several buttons are unlabelled — screen readers announce "button" without saying what it does</li>
+                        <li>The ride-in-progress screen has poor focus management — hard to find the "cancel" or "contact driver" buttons</li>
+                        <li>Push notifications don't always trigger VoiceOver announcements reliably</li>
+                        <li>No built-in accessibility preferences like Uber's saved messages</li>
+                        <li>Braille display navigation is clunky — some screens don't scroll properly</li>
+                    </ul>
+                    <p><strong>Deafblind tip:</strong> DiDi is cheaper than Uber in Perth for many trips. If you can manage the accessibility gaps, the savings are real. Pre-type a message in Notes explaining your needs and paste it into the driver chat each time.</p>
+                    <p><strong>Verdict:</strong> Usable but frustrating. Good as a backup or for cost savings. Uber is the better primary app for accessibility.</p>
+                </div>
+
+                <h2>&#x1F354; Food Delivery Apps</h2>
+                <p>Ordering food without needing to call a restaurant or read a printed menu — these apps should be a gift for deafblind users. The reality is mixed.</p>
+
+                <div class="app-section">
+                    <div class="app-header">
+                        <h3>&#x1F355; Uber Eats</h3>
+                        <span class="app-score high">Screen Reader: 7/10</span>
+                    </div>
+                    <p><strong>What works well:</strong></p>
+                    <ul>
+                        <li>Restaurant browsing works with VoiceOver — names, ratings, delivery times, and fees are read aloud</li>
+                        <li>Menu items are labelled with names and prices</li>
+                        <li>The cart and checkout flow is accessible</li>
+                        <li>Order tracking announces key status changes</li>
+                        <li>Saved addresses and payment methods reduce repetitive input</li>
+                    </ul>
+                    <p><strong>What still needs work:</strong></p>
+                    <ul>
+                        <li>Food images have no alt text — you can't tell what a dish looks like from the description alone</li>
+                        <li>Customisation screens (choose toppings, select size) can be confusing with a screen reader — checkboxes and radio buttons aren't always clearly grouped</li>
+                        <li>Promotional banners at the top of the screen steal focus on page load</li>
+                        <li>The "reorder" feature works well and saves time — recommended for regular orders</li>
+                    </ul>
+                    <p><strong>Braille display:</strong> Solid. Menu browsing and checkout both work well via braille. Use the search function to go directly to a restaurant you know rather than browsing categories.</p>
+                </div>
+
+                <div class="app-section">
+                    <div class="app-header">
+                        <h3>&#x1F6F5; DoorDash</h3>
+                        <span class="app-score mid">Screen Reader: 6/10</span>
+                    </div>
+                    <p><strong>What works well:</strong></p>
+                    <ul>
+                        <li>Restaurant search and browsing is reasonably accessible</li>
+                        <li>Menu item names and prices are read by screen readers</li>
+                        <li>Checkout is straightforward and works with VoiceOver</li>
+                        <li>DashPass subscription management is accessible</li>
+                    </ul>
+                    <p><strong>What still needs work:</strong></p>
+                    <ul>
+                        <li>The home screen is cluttered — lots of promotional content and categories that make navigation slow with a screen reader</li>
+                        <li>Some interactive elements (like adding items to favourites) have unlabelled buttons</li>
+                        <li>The live order tracking map is inaccessible — but text-based status updates work</li>
+                        <li>Delivery instructions field is important — use it to write "I am deafblind. Please knock firmly and wait. Do not leave food without confirmation."</li>
+                    </ul>
+                    <p><strong>Braille display:</strong> Functional but slower than Uber Eats due to more screen clutter. Direct search is your friend — skip the homepage browsing.</p>
+                </div>
+
+                <h2>&#x1F3E6; Banking Apps</h2>
+
+                <div class="app-section">
+                    <div class="app-header">
+                        <h3>&#x1F3E6; CommBank</h3>
+                        <span class="app-score high">Screen Reader: 8/10</span>
+                    </div>
+                    <ul>
+                        <li>One of the most accessible banking apps in Australia</li>
+                        <li>Balance checking, transfers, and bill payments all work with VoiceOver and TalkBack</li>
+                        <li>Biometric login (Face ID / fingerprint) avoids typing passwords</li>
+                        <li>Card lock/unlock is accessible — useful if you lose your card</li>
+                        <li>NetCode SMS verification works with screen readers</li>
+                    </ul>
+                </div>
+
+                <div class="app-section">
+                    <div class="app-header">
+                        <h3>&#x1F3E6; NAB</h3>
+                        <span class="app-score high">Screen Reader: 7/10</span>
+                    </div>
+                    <ul>
+                        <li>Good VoiceOver support across core banking features</li>
+                        <li>Quick balance widget works on the lock screen</li>
+                        <li>Some settings screens have unlabelled toggles — minor but annoying</li>
+                    </ul>
+                </div>
+
+                <div class="app-section">
+                    <div class="app-header">
+                        <h3>&#x1F3E6; Westpac &amp; ANZ</h3>
+                        <span class="app-score mid">Screen Reader: 6/10</span>
+                    </div>
+                    <ul>
+                        <li>Core features (balance, transfer) work with screen readers</li>
+                        <li>Some newer features and redesigned sections have accessibility regressions</li>
+                        <li>Both banks have accessibility feedback channels — use them to report issues</li>
+                    </ul>
+                </div>
+
+                <h2>&#x1F6D2; Shopping &amp; Groceries</h2>
+
+                <div class="app-section">
+                    <div class="app-header">
+                        <h3>Coles &amp; Woolworths Online</h3>
+                        <span class="app-score high">Screen Reader: 7/10</span>
+                    </div>
+                    <ul>
+                        <li>Both websites are more accessible than their apps — use the browser version with a screen reader for the best experience</li>
+                        <li>Product search, add to cart, and checkout all work with VoiceOver</li>
+                        <li>Delivery time slot selection is accessible on both</li>
+                        <li>Woolworths' app has slightly better labelling than Coles' as of May 2026</li>
+                        <li>Both support "order again" from previous purchases — huge time saver</li>
+                        <li><strong>Deafblind tip:</strong> In delivery notes, write "I am deafblind. Please knock firmly and wait for me to answer. Do not leave groceries outside without confirmation."</li>
+                    </ul>
+                </div>
+
+                <h2>&#x1F4F1; Communication Apps</h2>
+
+                <div class="app-section">
+                    <div class="app-header">
+                        <h3>WhatsApp</h3>
+                        <span class="app-score high">Screen Reader: 8/10</span>
+                    </div>
+                    <ul>
+                        <li>Excellent VoiceOver and TalkBack support</li>
+                        <li>Text messaging works perfectly with braille displays</li>
+                        <li>Voice messages can be transcribed (useful if you have some hearing or use a hearing aid)</li>
+                        <li>Group chats label who sent each message</li>
+                        <li>Best communication app for deafblind users overall</li>
+                    </ul>
+                </div>
+
+                <div class="app-section">
+                    <div class="app-header">
+                        <h3>Signal</h3>
+                        <span class="app-score high">Screen Reader: 8/10</span>
+                    </div>
+                    <ul>
+                        <li>Privacy-focused and highly accessible</li>
+                        <li>Clean interface with less clutter than WhatsApp</li>
+                        <li>Works well with braille displays</li>
+                        <li>Good for sensitive conversations (encrypted end-to-end)</li>
+                    </ul>
+                </div>
+
+                <div class="app-section">
+                    <div class="app-header">
+                        <h3>Facebook Messenger</h3>
+                        <span class="app-score mid">Screen Reader: 5/10</span>
+                    </div>
+                    <ul>
+                        <li>Core messaging works but the interface is bloated with features that clutter screen reader navigation</li>
+                        <li>Stories, games, and promotional content get in the way of actual conversations</li>
+                        <li>Use the Messenger Lite app if available — much cleaner for accessibility</li>
+                    </ul>
+                </div>
+
+                <h2>&#x2695;&#xFE0F; Health &amp; Government</h2>
+
+                <div class="app-section">
+                    <div class="app-header">
+                        <h3>MyGov &amp; Medicare</h3>
+                        <span class="app-score mid">Screen Reader: 6/10</span>
+                    </div>
+                    <ul>
+                        <li>myGov login works with screen readers but the multi-step verification can be fiddly</li>
+                        <li>Medicare claims and history are readable</li>
+                        <li>Some forms have poor labelling — you may need sighted assistance for complex tasks</li>
+                        <li>The Express Plus Medicare app is more accessible than the full myGov site for basic Medicare tasks</li>
+                    </ul>
+                </div>
+
+                <div class="app-section">
+                    <div class="app-header">
+                        <h3>NDIS Portal (my.ndis.gov.au)</h3>
+                        <span class="app-score low">Screen Reader: 4/10</span>
+                    </div>
+                    <ul>
+                        <li>The NDIS participant portal has significant accessibility issues</li>
+                        <li>Plan viewing works but navigation is confusing</li>
+                        <li>Service booking and provider search are difficult with screen readers</li>
+                        <li><strong>Recommendation:</strong> Use your support coordinator to manage portal tasks, and provide feedback to NDIS about accessibility barriers — they have a dedicated accessibility team</li>
+                    </ul>
+                </div>
+
+                <h2>&#x1F4CA; Quick Comparison Table</h2>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>App</th>
+                            <th>Screen Reader</th>
+                            <th>Braille Display</th>
+                            <th>Deafblind Usable?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Uber</td><td class="rating good">8/10</td><td class="rating good">Good</td><td class="rating good">Yes</td></tr>
+                        <tr><td>DiDi</td><td class="rating ok">5/10</td><td class="rating ok">Clunky</td><td class="rating ok">With patience</td></tr>
+                        <tr><td>Uber Eats</td><td class="rating good">7/10</td><td class="rating good">Good</td><td class="rating good">Yes</td></tr>
+                        <tr><td>DoorDash</td><td class="rating ok">6/10</td><td class="rating ok">Functional</td><td class="rating ok">Mostly</td></tr>
+                        <tr><td>CommBank</td><td class="rating good">8/10</td><td class="rating good">Good</td><td class="rating good">Yes</td></tr>
+                        <tr><td>Coles/Woolworths</td><td class="rating good">7/10</td><td class="rating good">Good (web)</td><td class="rating good">Yes</td></tr>
+                        <tr><td>WhatsApp</td><td class="rating good">8/10</td><td class="rating good">Excellent</td><td class="rating good">Yes</td></tr>
+                        <tr><td>myGov</td><td class="rating ok">6/10</td><td class="rating ok">OK</td><td class="rating ok">With help</td></tr>
+                        <tr><td>NDIS Portal</td><td class="rating poor">4/10</td><td class="rating poor">Poor</td><td class="rating poor">Use coordinator</td></tr>
+                    </tbody>
+                </table>
+
+                <h2>&#x1F4E2; How to Report Accessibility Issues</h2>
+                <p>When an app doesn't work for you, report it. Companies fix what users complain about. Here's how:</p>
+                <ul>
+                    <li><strong>Uber:</strong> In-app Help &gt; Accessibility, or email <em>accessibility@uber.com</em></li>
+                    <li><strong>DoorDash:</strong> In-app Help, or email through their website contact form</li>
+                    <li><strong>Banks:</strong> Every major Australian bank has an accessibility team — call their main line and ask to be transferred</li>
+                    <li><strong>Government apps:</strong> Lodge feedback through the <a href="https://www.humanrights.gov.au" target="_blank" rel="noopener">Australian Human Rights Commission</a> if accessibility barriers prevent you from accessing government services</li>
+                </ul>
+
+                <div class="practical-tip mt-4">
+                    <h4>&#x1F4A1; Set Yourself Up</h4>
+                    <ul>
+                        <li>Install Uber and Uber Eats as your primary rideshare and delivery apps — best accessibility in May 2026</li>
+                        <li>Use WhatsApp or Signal for daily messaging with braille display</li>
+                        <li>Set up online grocery delivery through Woolworths or Coles website (not app)</li>
+                        <li>Keep DiDi and DoorDash as cheaper backup options</li>
+                        <li>Pre-write accessibility messages in your Notes app and paste them into driver/delivery chats</li>
+                        <li>Report every accessibility issue you encounter — your feedback makes apps better for everyone</li>
+                    </ul>
+                </div>
+
+            </div>
+            <div class="col-lg-4">
+                <div class="resource-sidebar">
+                    <h5>&#x1F517; Helpful Links</h5>
+                    <a href="https://www.visionaustralia.org" target="_blank" rel="noopener">Vision Australia (tech training)</a>
+                    <a href="https://www.senses.org.au" target="_blank" rel="noopener">Senses Australia</a>
+                    <a href="https://www.ndis.gov.au" target="_blank" rel="noopener">NDIS</a>
+                    <a href="https://www.humanrights.gov.au" target="_blank" rel="noopener">Human Rights Commission</a>
+                    <a href="assistive-gadgets.html">Assistive Gadgets Guide</a>
+                    <a href="braille-keyboards.html">Braille Keyboards Guide</a>
+                </div>
+                <div class="mt-4 p-4 bg-white rounded-4 border text-center">
+                    <p class="fw-bold mb-2">Tech frustration affecting you?</p>
+                    <a href="../questionnaire.html" class="btn btn-primary w-100">Find Support &#x2192;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="site-footer"><div class="container"><div class="footer-bottom"><p>&#x1F91F; Better Sense WA &copy; 2025 — <a href="../index.html" style="color:#bdc3c7;">Home</a> | <a href="../questionnaire.html" style="color:#bdc3c7;">Quiz</a> | <a href="../index.html#articles" style="color:#bdc3c7;">All Articles</a></p></div></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

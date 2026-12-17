@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Your Support — Better Sense WA</title>
+    <meta name="description" content="Answer a few quick questions to find the right mental health support for you.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+    <style>
+        body { background: var(--light-bg); }
+        .quiz-wrapper { padding: 40px 20px; min-height: calc(100vh - 56px); }
+    </style>
+</head>
+<body>
+
+<!-- Demo notice -->
+<div class="demo-notice" role="note">
+    <strong>Portfolio demo.</strong> Better Sense WA is a concept project by <a href="https://thedalycreative.com/">The Daly Creative</a>, not a live service. Please check details with the provider before relying on them.
+</div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="index.html">
+            <span class="logo-icon">&#x1F91F;</span> Better Sense WA
+        </a>
+        <a href="index.html" class="btn btn-outline-secondary btn-sm">&#x2190; Back to Home</a>
+    </div>
+</nav>
+
+<div class="quiz-wrapper">
+    <div class="quiz-container" id="quizContainer">
+
+        <!-- Progress -->
+        <div class="quiz-progress" id="progressBar" role="progressbar" aria-label="Questionnaire progress"></div>
+
+        <!-- Step 0: Welcome -->
+        <div class="quiz-step active" data-step="0">
+            <div class="text-center mb-4" style="font-size:3em;">&#x1F91F;</div>
+            <h2 class="text-center">Let's find the right support for you</h2>
+            <p class="step-subtitle text-center">This takes about 3 minutes. Your answers are completely private — nothing is saved or shared. We'll use your responses to recommend services that fit your situation.</p>
+            <div class="quiz-nav justify-content-center">
+                <button class="btn-quiz-next" onclick="nextStep()">Let's Get Started &#x27A1;&#xFE0F;</button>
+            </div>
+        </div>
+
+        <!-- Step 1: What brings you here -->
+        <div class="quiz-step" data-step="1">
+            <h2>What brings you here today?</h2>
+            <p class="step-subtitle">Pick the one that fits best. There's no wrong answer.</p>
+            <label class="quiz-option">
+                <input type="radio" name="reason" value="struggling">
+                <span class="emoji">&#x1F327;&#xFE0F;</span> I'm struggling and need help
+            </label>
+            <label class="quiz-option">
+                <input type="radio" name="reason" value="exploring">
+                <span class="emoji">&#x1F50D;</span> I'm exploring what's out there
+            </label>
+            <label class="quiz-option">
+                <input type="radio" name="reason" value="someone-else">
+                <span class="emoji">&#x1F465;</span> I'm looking for someone I care about
+            </label>
+            <label class="quiz-option">
+                <input type="radio" name="reason" value="crisis">
+                <span class="emoji">&#x1F198;</span> I'm in crisis and need help now
+            </label>
+            <div class="quiz-nav">
+                <button class="btn-quiz-back" onclick="prevStep()">&#x2190; Back</button>
+                <button class="btn-quiz-next" onclick="nextStep()">Next &#x27A1;&#xFE0F;</button>
+            </div>
+        </div>
+
+        <!-- Step 2: What you're dealing with -->
+        <div class="quiz-step" data-step="2">
+            <h2>What's been weighing on you?</h2>
+            <p class="step-subtitle">Select everything that applies. Most people select more than one.</p>
+            <label class="quiz-option">
+                <input type="checkbox" name="issues" value="depression">
+                <span class="emoji">&#x1F614;</span> Low mood, sadness, or feeling empty
+            </label>
+            <label class="quiz-option">
+                <input type="checkbox" name="issues" value="anxiety">
+                <span class="emoji">&#x1F630;</span> Anxiety, panic attacks, or constant worry
+            </label>
+            <label class="quiz-option">
+                <input type="checkbox" name="issues" value="stress">
+                <span class="emoji">&#x1F4A5;</span> Stress or burnout
+            </label>
+            <label class="quiz-option">
+                <input type="checkbox" name="issues" value="trauma">
+                <span class="emoji">&#x1F494;</span> Trauma, abuse, or PTSD
+            </label>
+            <label class="quiz-option">
+                <input type="checkbox" name="issues" value="relationships">
+                <span class="emoji">&#x1F465;</span> Relationship or family conflict
+            </label>
+            <label class="quiz-option">
+                <input type="checkbox" name="issues" value="isolation">
+                <span class="emoji">&#x1F3E0;</span> Loneliness or feeling disconnected
+            </label>
+            <label class="quiz-option">
+                <input type="checkbox" name="issues" value="grief">
+                <span class="emoji">&#x1F54A;&#xFE0F;</span> Grief or loss
+            </label>
+            <label class="quiz-option">
+                <input type="checkbox" name="issues" value="confidence">
+                <span class="emoji">&#x1F62E;&#x200D;&#x1F4A8;</span> Low self-esteem or confidence issues
+            </label>
+            <label class="quiz-option">
+                <input type="checkbox" name="issues" value="substance">
+                <span class="emoji">&#x1F6B1;</span> Substance use
+            </label>
+            <label class="quiz-option">
+                <input type="checkbox" name="issues" value="unsure">
+                <span class="emoji">&#x2753;</span> I'm not sure — I just don't feel right
+            </label>
+            <div class="quiz-nav">
+                <button class="btn-quiz-back" onclick="prevStep()">&#x2190; Back</button>
+                <button class="btn-quiz-next" onclick="nextStep()">Next &#x27A1;&#xFE0F;</button>
+            </div>
+        </div>
+
+        <!-- Step 3: Previous support -->
+        <div class="quiz-step" data-step="3">
+            <h2>Have you spoken to a professional before?</h2>
+            <p class="step-subtitle">This helps us recommend the right level of support.</p>
+            <label class="quiz-option">
+                <input type="radio" name="previous" value="never">
+                <span class="emoji">&#x1F331;</span> No, this would be my first time
+            </label>
+            <label class="quiz-option">
+                <input type="radio" name="previous" value="once">
+                <span class="emoji">&#x1F4AC;</span> Yes, once or twice
+            </label>
+            <label class="quiz-option">
+                <input type="radio" name="previous" value="ongoing">
+                <span class="emoji">&#x1F504;</span> Yes, I've had ongoing support before
+            </label>
+            <label class="quiz-option">
+                <input type="radio" name="previous" value="current">
+                <span class="emoji">&#x2705;</span> I'm currently seeing someone but want more options
+            </label>
+            <div class="quiz-nav">
+                <button class="btn-quiz-back" onclick="prevStep()">&#x2190; Back</button>
+                <button class="btn-quiz-next" onclick="nextStep()">Next &#x27A1;&#xFE0F;</button>
+            </div>
+        </div>
+
+        <!-- Step 4: Accessibility -->
+        <div class="quiz-step" data-step="4">
+            <h2>Do you need accessibility support?</h2>
+            <p class="step-subtitle">We'll match you with services that work for your communication needs.</p>
+            <label class="quiz-option">
+                <input type="radio" name="accessibility" value="deaf">
+                <span class="emoji">&#x1F9BB;</span> I'm deaf or hard of hearing
+            </label>
+            <label class="quiz-option">
+                <input type="radio" name="accessibility" value="blind">
+                <span class="emoji">&#x1F9AF;</span> I'm blind or have low vision
+            </label>
+            <label class="quiz-option">
+                <input type="radio" name="accessibility" value="deafblind">
+                <span class="emoji">&#x1F932;</span> I'm deafblind
+            </label>
+            <label class="quiz-option">
+                <input type="radio" name="accessibility" value="none">
+                <span class="emoji">&#x1F44D;</span> No specific accessibility needs
+            </label>
+            <div class="quiz-nav">
+                <button class="btn-quiz-back" onclick="prevStep()">&#x2190; Back</button>
+                <button class="btn-quiz-next" onclick="nextStep()">Next &#x27A1;&#xFE0F;</button>
+            </div>
+        </div>
+
+        <!-- Step 5: Work situation -->
+        <div class="quiz-step" data-step="5">
+            <h2>Are you currently employed?</h2>
+            <p class="step-subtitle">This matters because your workplace may already offer free confidential support.</p>
+            <label class="quiz-option">
+                <input type="radio" name="employment" value="employed">
+                <span class="emoji">&#x1F4BC;</span> Yes, I'm employed
+            </label>
+            <label class="quiz-option">
+                <input type="radio" name="employment" value="self-employed">
+                <span class="emoji">&#x1F3E2;</span> I'm self-employed
+            </label>
+            <label class="quiz-option">
+                <input type="radio" name="employment" value="studying">
+                <span class="emoji">&#x1F393;</span> I'm studying
+            </label>
+            <label class="quiz-option">
+                <input type="radio" name="employment" value="not-working">
+                <span class="emoji">&#x1F3E0;</span> I'm not currently working
+            </label>
+            <div class="quiz-nav">
+                <button class="btn-quiz-back" onclick="prevStep()">&#x2190; Back</button>
+                <button class="btn-quiz-next" onclick="nextStep()">Next &#x27A1;&#xFE0F;</button>
+            </div>
+        </div>
+
+        <!-- Step 6: Budget -->
+        <div class="quiz-step" data-step="6">
+            <h2>What can you afford right now?</h2>
+            <p class="step-subtitle">Be honest — there's no shame in needing free support. Most of the best services are free.</p>
+            <label class="quiz-option">
+                <input type="radio" name="budget" value="free">
+                <span class="emoji">&#x1F198;</span> I need free services only
+            </label>
+            <label class="quiz-option">
+                <input type="radio" name="budget" value="medicare">
+                <span class="emoji">&#x1F4B3;</span> I have Medicare (subsidised sessions)
+            </label>
+            <label class="quiz-option">
+                <input type="radio" name="budget" value="ndis">
+                <span class="emoji">&#x1F3DB;&#xFE0F;</span> I have NDIS funding
+            </label>
+            <label class="quiz-option">
+                <input type="radio" name="budget" value="private">
+                <span class="emoji">&#x1F4B0;</span> I can pay for private if needed
+            </label>
+            <div class="quiz-nav">
+                <button class="btn-quiz-back" onclick="prevStep()">&#x2190; Back</button>
+                <button class="btn-quiz-next" onclick="showResults()">See My Results &#x2728;</button>
+            </div>
+        </div>
+
+        <!-- Results -->
+        <div class="quiz-step" data-step="7" id="resultsStep">
+            <h2 class="text-center mb-2">&#x1F3AF; Your Personalised Plan</h2>
+            <p class="step-subtitle text-center">Here's what we recommend based on your answers.</p>
+            <div id="resultsContent"></div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-bottom" style="border-top:none;margin-top:0;">
+            <p>&#x1F91F; Better Sense WA &copy; 2025 — An informational guide, not a substitute for professional medical advice.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+(function() {
+    var currentStep = 0;
+    var totalSteps = 8;
+
+    buildProgress();
+    bindOptions();
+
+    function buildProgress() {
+        var bar = document.getElementById('progressBar');
+        for (var i = 0; i < totalSteps; i++) {
+            var s = document.createElement('div');
+            s.className = 'step' + (i === 0 ? ' active' : '');
+            s.setAttribute('data-idx', String(i));
+            bar.appendChild(s);
+        }
+    }
+
+    function bindOptions() {
+        var options = document.querySelectorAll('.quiz-option');
+        for (var i = 0; i < options.length; i++) {
+            options[i].addEventListener('click', function() {
+                var input = this.querySelector('input');
+                if (input.type === 'radio') {
+                    var siblings = this.parentElement.querySelectorAll('.quiz-option');
+                    for (var j = 0; j < siblings.length; j++) siblings[j].classList.remove('selected');
+                    input.checked = true;
+                    this.classList.add('selected');
+                } else {
+                    input.checked = !input.checked;
+                    this.classList.toggle('selected', input.checked);
+                }
+            });
+        }
+    }
+
+    function goToStep(n) {
+        var steps = document.querySelectorAll('.quiz-step');
+        for (var i = 0; i < steps.length; i++) steps[i].classList.remove('active');
+        steps[n].classList.add('active');
+        var progSteps = document.querySelectorAll('.quiz-progress .step');
+        for (var i = 0; i < progSteps.length; i++) {
+            progSteps[i].className = 'step';
+            if (i < n) progSteps[i].classList.add('done');
+            if (i === n) progSteps[i].classList.add('active');
+        }
+        currentStep = n;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.nextStep = function() { if (currentStep < totalSteps - 1) goToStep(currentStep + 1); };
+    window.prevStep = function() { if (currentStep > 0) goToStep(currentStep - 1); };
+
+    var R = {
+        lifeline: { cls:'crisis', icon:'\u{1F6A8}', title:'Lifeline — Crisis Support', lines:[['Phone','13 11 14 (24/7)'],['Text','0477 13 11 14']], url:'https://www.lifeline.org.au', urlLabel:'lifeline.org.au', desc:'Immediate crisis support and suicide prevention. Trained counsellors available 24/7 by phone, text, or online chat.', cost:'Free', cc:'free', deaf:'NRS: Call 133 677 and ask for Lifeline' },
+        beyondblue: { icon:'\u{1F499}', title:'Beyond Blue', lines:[['Phone','1300 22 4636 (24/7)']], url:'https://www.beyondblue.org.au/get-support', urlLabel:'beyondblue.org.au', desc:'Counselling for anxiety, depression, and general mental health. Phone and online chat around the clock.', cost:'Free', cc:'free', deaf:'Use NRS or online chat at beyondblue.org.au' },
+        deafconnect: { cls:'a11y', icon:'\u{1F91F}', title:'DeafConnect — Deaf Mental Health', lines:[], url:'https://deafconnect.org.au', urlLabel:'deafconnect.org.au', desc:'Counselling with Auslan interpreters and peer support for deaf and hard of hearing Australians.', cost:'Free to low-cost', cc:'free' },
+        visionaus: { cls:'a11y', icon:'\u{1F9AF}', title:'Vision Australia Counselling', lines:[['Phone','1300 84 74 66']], url:'https://www.visionaustralia.org', urlLabel:'visionaustralia.org', desc:'Mental health counselling designed for people who are blind or have low vision.', cost:'Free / Medicare', cc:'free' },
+        ableaus: { cls:'a11y', icon:'\u{1F932}', title:'Able Australia — Deafblind Services', lines:[['Phone','03 9882 7055']], url:'https://ableaustralia.org.au', urlLabel:'ableaustralia.org.au', desc:'Specialised support, counselling referrals, and community connections for deafblind Australians.', cost:'Free (NDIS eligible)', cc:'free' },
+        senses: { cls:'a11y', icon:'\u{1F91D}', title:'Senses Australia (WA)', lines:[['Phone','1800 227 270']], url:'https://www.senses.org.au', urlLabel:'senses.org.au', desc:'WA-based disability services for deafblindness, vision or hearing loss. Support coordination, therapy, and community.', cost:'Free / NDIS', cc:'free' },
+        mindspot: { icon:'\u{1F4BB}', title:'MindSpot Clinic — Online Treatment', lines:[['Phone','1800 61 44 34']], url:'https://mindspot.org.au', urlLabel:'mindspot.org.au', desc:'Free online assessment and therapist-guided treatment courses for anxiety and depression. Screen reader compatible.', cost:'Free', cc:'free' },
+        blueknot: { icon:'\u{1F49C}', title:'Blue Knot Foundation — Trauma', lines:[['Phone','1300 657 380']], url:'https://blueknot.org.au', urlLabel:'blueknot.org.au', desc:'Specialist helpline for adults affected by childhood trauma or abuse. Mon–Sun 9am–5pm AEST.', cost:'Free', cc:'free' },
+        grief: { icon:'\u{1F54A}', title:'Grief & Bereavement Support', lines:[['Phone','1800 642 066']], desc:'Counselling for anyone dealing with grief and loss. No time limit on when you reach out.', cost:'Free', cc:'free' },
+        substance: { icon:'\u{1F6E1}', title:'WA Alcohol & Drug Support', lines:[['Phone','08 9442 5000 / 1800 198 024']], desc:'WA-specific confidential support for alcohol and drug concerns. Can connect you to local treatment.', cost:'Free', cc:'free' },
+        sane: { icon:'\u{1F91D}', title:'SANE Australia — Peer Support', lines:[['Phone','1800 187 263']], url:'https://www.sane.org', urlLabel:'sane.org', desc:'Moderated peer forums and phone support from people with lived experience. 10am–10pm AEST/AEDT.', cost:'Free', cc:'free' },
+        gp: { icon:'\u{1F3E5}', title:'GP Mental Health Care Plan', lines:[], desc:'Book a long appointment with your GP. They can refer you for up to 10 Medicare-subsidised psychology sessions per year. Many psychologists bulk-bill (free).', cost:'$0–$90 gap', cc:'low' },
+        headspace: { icon:'\u{1F9D1}‍\u{1F393}', title:'headspace — Youth (Under 25)', lines:[['Phone','1800 650 890']], url:'https://headspace.org.au', urlLabel:'headspace.org.au', desc:'Free or low-cost mental health support for young people 12–25. Face-to-face, online, and phone.', cost:'Free to low-cost', cc:'free' },
+        ndis: { icon:'\u{1F3DB}', title:'NDIS Psychosocial Supports', lines:[], url:'https://www.ndis.gov.au', urlLabel:'ndis.gov.au', desc:'If you have an NDIS plan, you may fund psychology, counselling, and therapeutic supports. Talk to your support coordinator.', cost:'NDIS funded', cc:'free' }
+    };
+
+    function mk(tag, cls, txt) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (txt) e.textContent = txt;
+        return e;
+    }
+
+    function labeledLine(label, value) {
+        var p = mk('p', 'detail mb-1');
+        var b = mk('strong', '', label + ': ');
+        p.appendChild(b);
+        p.appendChild(document.createTextNode(value));
+        return p;
+    }
+
+    function makeCard(key, note) {
+        var r = R[key];
+        var card = mk('div', 'result-card' + (r.cls ? ' ' + r.cls : ''));
+        card.appendChild(mk('h4', '', r.icon + ' ' + r.title));
+        var det = mk('div');
+        for (var i = 0; i < r.lines.length; i++) {
+            det.appendChild(labeledLine(r.lines[i][0], r.lines[i][1]));
+        }
+        if (r.url) {
+            var wp = mk('p', 'detail mb-1');
+            wp.appendChild(document.createTextNode('Website: '));
+            var a = document.createElement('a');
+            a.href = r.url;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.textContent = r.urlLabel || r.url;
+            wp.appendChild(a);
+            det.appendChild(wp);
+        }
+        if (note) det.appendChild(mk('div', 'access-note', note));
+        det.appendChild(mk('p', 'text-muted mt-2', r.desc));
+        det.appendChild(mk('span', 'cost-badge ' + r.cc, r.cost));
+        card.appendChild(det);
+        return card;
+    }
+
+    function makeTip(icon, title, text) {
+        var t = mk('div', 'practical-tip mb-3');
+        t.appendChild(mk('h4', '', icon + ' ' + title));
+        t.appendChild(mk('p', 'mb-0', text));
+        return t;
+    }
+
+    window.showResults = function() {
+        goToStep(7);
+        var c = document.getElementById('resultsContent');
+        while (c.firstChild) c.removeChild(c.firstChild);
+
+        var reason = gR('reason'), accessibility = gR('accessibility'), employment = gR('employment'), budget = gR('budget');
+        var issues = gC('issues');
+        var deaf = accessibility === 'deaf' || accessibility === 'deafblind';
+        var blind = accessibility === 'blind' || accessibility === 'deafblind';
+
+        if (reason === 'crisis') {
+            c.appendChild(makeCard('lifeline', deaf ? R.lifeline.deaf : ''));
+            c.appendChild(makeCard('beyondblue', deaf ? R.beyondblue.deaf : ''));
+        }
+
+        if (employment === 'employed') {
+            c.appendChild(makeTip('\u{1F4BC}', 'Check Your Work EAP Program First',
+                'Most Australian employers offer a free Employee Assistance Program (EAP). This gives you typically 3–6 confidential counselling sessions at no cost. Your employer never finds out what you discuss — it is legally confidential. You are entitled to attend during work hours. Ask your HR team or manager: "Do we have an EAP?" They must tell you. This is often the fastest way to see a professional.'));
+        }
+        if (employment === 'studying') {
+            c.appendChild(makeTip('\u{1F393}', 'Your University/TAFE Has Free Counselling',
+                'Every Australian university and most TAFEs offer free, confidential counselling for enrolled students. You don\'t need a referral — just book online or call student services. Sessions are private and won\'t appear on your academic record. If you\'re at Curtin, UWA, Murdoch, or ECU in WA, search "[your uni] student counselling" to book.'));
+        }
+
+        if (deaf) c.appendChild(makeCard('deafconnect'));
+        if (blind) c.appendChild(makeCard('visionaus'));
+        if (accessibility === 'deafblind') {
+            c.appendChild(makeCard('ableaus'));
+            c.appendChild(makeCard('senses'));
+        }
+
+        if (has(issues,'depression') || has(issues,'anxiety') || has(issues,'stress')) c.appendChild(makeCard('mindspot'));
+        if (has(issues,'trauma')) c.appendChild(makeCard('blueknot'));
+        if (has(issues,'grief')) c.appendChild(makeCard('grief'));
+        if (has(issues,'substance')) c.appendChild(makeCard('substance'));
+        if (has(issues,'isolation') || has(issues,'confidence')) c.appendChild(makeCard('sane'));
+
+        if (budget === 'medicare' || budget === 'private') c.appendChild(makeCard('gp'));
+        if (budget === 'ndis') c.appendChild(makeCard('ndis'));
+        c.appendChild(makeCard('headspace'));
+
+        c.appendChild(makeTip('\u{1F512}', 'Everything Is Confidential',
+            'Every service listed here is bound by law to keep your conversations private. Your employer, family, and friends will never be told unless you choose to share. The only exception is if there\'s an immediate safety risk — and even then, you\'ll be told first. You are in control.'));
+
+        var steps = mk('div', 'practical-tip');
+        steps.appendChild(mk('h4', '', '\u{1F680} Your Next Steps'));
+        var ul = mk('ul');
+        var tips = [
+            'Pick ONE service from this list and contact them this week.',
+            'If you\'re employed, ask HR about your EAP — it\'s the fastest free option.',
+            'Have your Medicare card ready if booking a GP Mental Health Plan.',
+            'It\'s completely normal to try one service and switch. The right fit matters.',
+            'Your first session is just a conversation. No pressure.',
+            'If you have NDIS funding, your support coordinator can help you find accessible psychologists in WA.'
+        ];
+        for (var i = 0; i < tips.length; i++) ul.appendChild(mk('li', '', tips[i]));
+        steps.appendChild(ul);
+        c.appendChild(steps);
+
+        var restart = mk('div', 'text-center mt-4');
+        var btn = mk('button', 'btn-quiz-back', '\u{1F504} Start Over');
+        btn.addEventListener('click', function() {
+            var all = document.querySelectorAll('.quiz-option input');
+            for (var i = 0; i < all.length; i++) all[i].checked = false;
+            var opts = document.querySelectorAll('.quiz-option');
+            for (var i = 0; i < opts.length; i++) opts[i].classList.remove('selected');
+            goToStep(0);
+        });
+        restart.appendChild(btn);
+        var home = mk('a', 'd-block mt-3 text-muted', '← Back to Better Sense WA');
+        home.href = 'index.html';
+        restart.appendChild(home);
+        c.appendChild(restart);
+    };
+
+    function gR(n) { var e = document.querySelector('input[name="'+n+'"]:checked'); return e ? e.value : ''; }
+    function gC(n) { var e = document.querySelectorAll('input[name="'+n+'"]:checked'), v=[]; for(var i=0;i<e.length;i++) v.push(e[i].value); return v; }
+    function has(a,v) { return a.indexOf(v) !== -1; }
+})();
+</script>
+</body>
+</html>
